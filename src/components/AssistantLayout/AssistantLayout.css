@@ -1,0 +1,113 @@
+.contentWrapper {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.contentContainer {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--cElevationBase);
+  transition: width 300ms var(--easingStandard, cubic-bezier(0.4, 0, 0.2, 1));
+}
+
+.noTransition {
+  transition: none;
+}
+
+/* Push mode: assistant takes space in the flex flow */
+.assistantContainerPush {
+  flex: 1;
+  height: 100%;
+  transform: translateX(100%);
+  transition: transform 300ms var(--easingStandard, cubic-bezier(0.4, 0, 0.2, 1));
+  overflow: hidden;
+}
+
+/* Overlay mode: assistant floats above content */
+.assistantContainerOverlay {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 25%;
+  min-width: 320px;
+  height: 100%;
+  transform: translateX(100%);
+  transition: transform 300ms var(--easingStandard, cubic-bezier(0.4, 0, 0.2, 1));
+  overflow: hidden;
+  z-index: 10;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+}
+
+.assistantOpen {
+  transform: translateX(0);
+}
+
+.resizeHandle {
+  width: 4px;
+  cursor: col-resize;
+  background-color: var(--cStrokeWeak, #36393d40);
+  transition: background-color var(--motionMedium, 200ms) var(--easingStandard, cubic-bezier(0.4, 0, 0.2, 1)),
+    opacity 300ms var(--easingStandard, cubic-bezier(0.4, 0, 0.2, 1));
+  flex-shrink: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* In overlay mode, the handle is inside the panel */
+.resizeHandleOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  z-index: 11;
+}
+
+.resizeHandleVisible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.resizeHandle:hover {
+  background-color: var(--cStrokeStrong, #36393d99);
+}
+
+.resizeHandle:focus-visible {
+  background-color: var(--cStrokeStrong, #36393d99);
+  outline: var(--strokeFocusOutline, 2px solid var(--cStrokeFocus, #1976d2));
+  outline-offset: 1px;
+}
+
+.resizeHandle:active {
+  background-color: var(--cFillSpecialVivid, #fec62e);
+}
+
+:global(.assistant-resizing) {
+  cursor: col-resize;
+  user-select: none;
+}
+
+:global(.dark) {
+  .contentContainer {
+    background-color: var(--cElevationBaseDark);
+  }
+
+  .resizeHandle {
+    background-color: var(--cStrokeWeakDark, #ffffff40);
+  }
+
+  .resizeHandle:hover {
+    background-color: var(--cStrokeStrongDark, #ffffff99);
+  }
+
+  .resizeHandle:focus-visible {
+    background-color: var(--cStrokeStrongDark, #ffffff99);
+  }
+
+  .assistantContainerOverlay {
+    box-shadow: -2px 0 8px rgba(0, 0, 0, 0.4);
+  }
+}

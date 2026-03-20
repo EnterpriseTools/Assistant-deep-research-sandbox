@@ -1,0 +1,469 @@
+/* stylelint-disable declaration-no-important, selector-max-specificity, selector-max-type, no-descending-specificity */
+@import '@axon-enterprise/styles/dist/theme.css';
+
+.container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  height: 100%;
+  background-color: var(--cElevationBase);
+}
+
+.centered {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+}
+
+.prototypeSwitcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--cStrokeWeak);
+  flex-shrink: 0;
+}
+
+.remoteWrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* Portal target for the "+" button — left side of the input bar */
+.addMenuPortal {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-right: 8px;
+}
+
+/*
+ * Applied to the remote component's input bar container via JS injection.
+ * Wraps the "+" button, text input, and action buttons in one bordered container.
+ */
+:global(.inputBarOverride) {
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-color: var(--cStrokeWeak) !important;
+  border-radius: 8px !important;
+  padding: 4px 8px !important;
+  margin: 0 8px 8px !important;
+  background-color: var(--cElevationRaised) !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+:global(.inputBarOverride:focus-within) {
+  border-color: var(--yellow60) !important;
+}
+
+/* Strip borders from the inner textarea/input so only the outer border shows */
+:global(.inputBarOverride) :global(textarea),
+:global(.inputBarOverride) :global(input[type='text']) {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  flex: 1;
+  min-width: 0;
+}
+
+:global(.inputBarOverride) > div > div,
+:global(.inputBarOverride) > div {
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Override Spark Menu blue border and focus ring to use neutral stroke */
+:global(.MuiPaper-root:has(#deep-research-menu)),
+:global(.MuiPaper-root:has(#deep-research-back-menu)) {
+  border-color: var(--cStrokeStrong) !important;
+  padding: 4px !important;
+}
+
+:global(#deep-research-menu) :global(.Mui-focusVisible),
+:global(#deep-research-back-menu) :global(.Mui-focusVisible),
+:global(.MuiPaper-root:has(#deep-research-menu)) :global(.Mui-focusVisible),
+:global(.MuiPaper-root:has(#deep-research-back-menu)) :global(.Mui-focusVisible),
+:global(.MuiPaper-root:has(#deep-research-menu)) *:focus,
+:global(.MuiPaper-root:has(#deep-research-back-menu)) *:focus,
+:global(.MuiPaper-root:has(#deep-research-menu)) *:focus-visible,
+:global(.MuiPaper-root:has(#deep-research-back-menu)) *:focus-visible {
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.drMenuItem {
+  appearance: none;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: var(--spacerS);
+  width: 100%;
+  padding: 8px;
+  cursor: pointer;
+  text-align: start;
+  color: var(--cTextWeak);
+  border-radius: 4px;
+}
+
+.drMenuItem:focus,
+.drMenuItem:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.drMenuItem:hover {
+  background-color: var(--cFillHover);
+}
+
+/* Hide the remote input bar when deep research mode is active */
+:global(.inputBarHidden) {
+  display: none !important;
+}
+
+/* ── Deep Research custom input area ── */
+
+.drContainer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacerXS);
+  padding: 8px 12px;
+  margin: 0 8px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--cStrokeWeak);
+  background-color: var(--cElevationRaised);
+}
+
+.drInputRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.drTextarea {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 3px 0;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--cTextStrong);
+  line-height: 22px;
+}
+
+.drTextarea:focus {
+  outline: none !important;
+  box-shadow: none !important;
+  border: none !important;
+}
+
+.drContainer:focus-within {
+  border-color: var(--yellow60);
+}
+
+.drTextarea::placeholder {
+  color: var(--cTextDisabled);
+  opacity: 1;
+}
+
+.drSendWrap button:not([disabled]):hover {
+  background-color: var(--cFillKeyStrong) !important;
+  color: var(--cTextInverseStrong) !important;
+}
+
+.filterPillBar {
+  display: flex;
+  padding-bottom: 8px;
+}
+
+.filterPill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid var(--cStrokeWeak);
+  background-color: transparent;
+  color: var(--cTextWeak);
+  font-size: 13px;
+  line-height: 18px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.filterPill:hover {
+  background-color: var(--cFillHover);
+  border-color: var(--cStrokeStrong);
+}
+
+.filterPill:focus,
+.filterPill:focus-visible {
+  outline: none !important;
+}
+
+.drCardBar {
+  display: flex;
+  padding-top: 8px;
+}
+
+.drCardBarTop {
+  display: flex;
+  padding: 12px;
+}
+
+.drCard {
+  appearance: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1px solid var(--cStrokeWeak);
+  background-color: var(--cElevationRaised);
+  color: var(--cTextStrong);
+  font-family: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition: background-color 150ms, border-color 150ms;
+}
+
+.drCard:hover {
+  background-color: var(--cFillHover);
+  border-color: var(--cStrokeStrong);
+}
+
+.drCardWeak {
+  border-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+.drCardWeak:hover {
+  border-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.drCard:focus,
+.drCard:focus-visible {
+  outline: none !important;
+}
+
+.drPillButton {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  height: 26px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  background-color: var(--cFillSelected);
+  color: var(--cTextStrong);
+  font-size: 13px;
+  line-height: 18px;
+  font-family: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.drAddButton {
+  appearance: none;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 6px;
+  background-color: var(--cFillSelected);
+  color: var(--cTextStrong);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.drAddButton:hover {
+  background-color: var(--cFillHover);
+}
+
+.drAddButton:focus,
+.drAddButton:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.drPillButton:hover {
+  background-color: var(--cFillHover);
+}
+
+:global(.dark) {
+  .container {
+    background-color: var(--cElevationBaseDark);
+  }
+
+  .prototypeSwitcher {
+    border-bottom-color: var(--cStrokeWeakDark);
+  }
+
+  .filterPill {
+    border-color: var(--cStrokeWeakDark);
+    color: var(--cTextWeakDark);
+  }
+
+  .filterPill:hover {
+    background-color: var(--cFillHoverDark);
+    border-color: var(--cStrokeStrongDark);
+  }
+
+  .drCard {
+    border-color: var(--cStrokeWeakDark);
+    background-color: var(--cElevationRaisedDark);
+    color: var(--cTextStrongDark);
+  }
+
+  .drCard:hover {
+    background-color: var(--cFillHoverDark);
+    border-color: var(--cStrokeStrongDark);
+  }
+
+  :global(.inputBarOverride) {
+    border-color: var(--cStrokeWeakDark) !important;
+    background-color: var(--cElevationRaisedDark) !important;
+  }
+
+  :global(.inputBarOverride:focus-within) {
+    border-color: var(--yellow60) !important;
+  }
+
+  :global(.MuiPaper-root:has(#deep-research-menu)),
+  :global(.MuiPaper-root:has(#deep-research-back-menu)) {
+    border-color: var(--cStrokeStrongDark) !important;
+  }
+
+  :global(#deep-research-menu) :global(.Mui-focusVisible),
+  :global(#deep-research-back-menu) :global(.Mui-focusVisible),
+  :global(.MuiPaper-root:has(#deep-research-menu)) :global(.Mui-focusVisible),
+  :global(.MuiPaper-root:has(#deep-research-back-menu)) :global(.Mui-focusVisible),
+  :global(.MuiPaper-root:has(#deep-research-menu)) *:focus,
+  :global(.MuiPaper-root:has(#deep-research-back-menu)) *:focus,
+  :global(.MuiPaper-root:has(#deep-research-menu)) *:focus-visible,
+  :global(.MuiPaper-root:has(#deep-research-back-menu)) *:focus-visible {
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  .drMenuItem {
+    color: var(--cTextWeakDark);
+  }
+
+  .drMenuItem:hover {
+    background-color: var(--cFillHoverDark);
+  }
+
+  .drContainer {
+    border-color: var(--cStrokeWeakDark);
+    background-color: var(--cElevationRaisedDark);
+  }
+
+  .drContainer:focus-within {
+    border-color: var(--yellow60);
+  }
+
+  .drTextarea {
+    color: var(--cTextStrongDark);
+  }
+
+  .drTextarea::placeholder {
+    color: var(--cTextDisabledDark);
+  }
+
+  .drSendWrap button:not([disabled]):hover {
+    background-color: var(--cFillKeyStrongDark) !important;
+    color: var(--cTextInverseStrongDark) !important;
+  }
+
+  .drPillButton {
+    background-color: var(--cFillSelectedDark);
+    color: var(--cTextStrongDark);
+  }
+
+  .drPillButton:hover {
+    background-color: var(--cFillHoverDark);
+  }
+
+  .drAddButton {
+    background-color: var(--cFillSelectedDark);
+    color: var(--cTextStrongDark);
+  }
+
+  .drAddButton:hover {
+    background-color: var(--cFillHoverDark);
+  }
+
+  .drAddButton:focus,
+  .drAddButton:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  .drEmptyState {
+    color: var(--cTextWeakDark);
+  }
+}
+
+/* Hide the remote component's content and show deep research empty state */
+:global(.drMainOverlay) {
+  position: relative;
+}
+
+:global(.drMainOverlay) > *:not(:global(.app-input-area)):not(.drEmptyState) {
+  visibility: hidden !important;
+}
+
+.drEmptyState {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--cTextWeak);
+}
+
+.errorDetail {
+  font-size: 12px;
+  white-space: pre-wrap;
+  max-width: 100%;
+  padding: 8px;
+}
+
+/* stylelint-disable scale-unlimited/declaration-strict-value */
+.drFullOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  background-color: #141217;
+  color-scheme: dark;
+}
+/* stylelint-enable scale-unlimited/declaration-strict-value */
